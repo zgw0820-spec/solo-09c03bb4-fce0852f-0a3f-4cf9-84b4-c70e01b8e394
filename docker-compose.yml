@@ -1,0 +1,25 @@
+services:
+  dpdk-reservation:
+    build: .
+    image: dpdk-reservation:1.0.0
+    container_name: dpdk-reservation
+    ports:
+      - "8000:8000"
+    environment:
+      # 默认使用挂载的静态清单；生产真机删除此项并挂载 /sys 即可自动采集
+      INVENTORY_FILE: /data/inventory.json
+      RESERVATION_DB: /data/reservation.db
+      # 生产采集相关参数（静态清单模式下不生效）
+      IDLE_SAMPLE_SECONDS: "0.2"
+      BUSY_RATIO_THRESHOLD: "0"
+    volumes:
+      - ./data:/data
+      # 生产真机采集 sysfs 时打开（只读）：
+      # - /sys:/sys:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status==200 else 1)"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+      start_period: 5s

@@ -1,0 +1,29 @@
+{
+  "cores": [
+    {"core_id": 0, "numa_node": 0, "threads": [0, 8],  "idle": true},
+    {"core_id": 1, "numa_node": 0, "threads": [1, 9],  "idle": true},
+    {"core_id": 2, "numa_node": 0, "threads": [2, 10], "idle": true},
+    {"core_id": 3, "numa_node": 0, "threads": [3, 11], "idle": false},
+    {"core_id": 4, "numa_node": 1, "threads": [4, 12], "idle": true},
+    {"core_id": 5, "numa_node": 1, "threads": [5, 13], "idle": true},
+    {"core_id": 6, "numa_node": 1, "threads": [6, 14], "idle": true},
+    {"core_id": 7, "numa_node": 1, "threads": [7, 15], "idle": true}
+  ],
+  "hugepages": [
+    {"numa_node": 0, "size_kb": 2048, "free": 512, "total": 512},
+    {"numa_node": 1, "size_kb": 2048, "free": 256, "total": 256}
+  ],
+  "vfs": [
+    {"pci_address": "0000:81:02.0", "nic_name": "eth0", "vf_index": 0, "numa_node": 0, "iommu_group": 10},
+    {"pci_address": "0000:81:02.1", "nic_name": "eth0", "vf_index": 1, "numa_node": 0, "iommu_group": 11},
+    {"pci_address": "0000:81:02.2", "nic_name": "eth0", "vf_index": 2, "numa_node": 0, "iommu_group": 12},
+    {"pci_address": "0000:81:0a.0", "nic_name": "eth1", "vf_index": 0, "numa_node": 0, "iommu_group": 12},
+    {"pci_address": "0000:81:0a.1", "nic_name": "eth1", "vf_index": 1, "numa_node": 0, "iommu_group": 13},
+    {"pci_address": "0000:81:0a.2", "nic_name": "eth1", "vf_index": 2, "numa_node": 0, "iommu_group": 14},
+    {"pci_address": "0000:81:0a.3", "nic_name": "eth1", "vf_index": 3, "numa_node": 0, "iommu_group": 16},
+    {"pci_address": "0000:c1:02.0", "nic_name": "eth2", "vf_index": 0, "numa_node": 1, "iommu_group": 20},
+    {"pci_address": "0000:c1:02.1", "nic_name": "eth2", "vf_index": 1, "numa_node": 1, "iommu_group": 21},
+    {"pci_address": "0000:c1:0a.0", "nic_name": "eth3", "vf_index": 0, "numa_node": 1, "iommu_group": 22},
+    {"pci_address": "0000:c1:0a.1", "nic_name": "eth3", "vf_index": 1, "numa_node": 1, "iommu_group": 23}
+  ]
+}
